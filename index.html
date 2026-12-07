@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Презентация</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      color: #edf8fa;
+      background: #081620;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 24px;
+      background: radial-gradient(ellipse at 22% 0%, #214556, transparent 70%);
+    }
+    main {
+      width: min(100%, 420px);
+      padding: clamp(22px, 6vw, 36px);
+      border: 1px solid #557381;
+      border-radius: 18px;
+      background: #122531;
+      box-shadow: 0 24px 60px #0005;
+    }
+    h1 { margin: 0 0 24px; font-size: clamp(1.4rem, 5vw, 1.75rem); }
+    label { display: block; margin-bottom: 8px; }
+    input, button {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font: inherit;
+    }
+    input {
+      border: 1px solid #6c929e;
+      background: #081620;
+      color: #edf8fa;
+    }
+    button {
+      margin-top: 14px;
+      border: 0;
+      background: #b6eaea;
+      color: #102731;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .65; cursor: default; }
+    :is(input, button):focus-visible { outline: 2px solid #c7f4ff; outline-offset: 3px; }
+    #status { min-height: 3em; margin: 14px 0 0; color: #b9d5df; }
+    #status[data-error] { color: #ffd0c2; }
+  </style>
+  <script src="./unlock.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Презентация</h1>
+    <form method="post" autocomplete="off">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required disabled>
+      <button type="submit" disabled>Открыть презентацию</button>
+    </form>
+    <p id="status" role="status"></p>
+    <noscript>Для открытия презентации включите JavaScript.</noscript>
+  </main>
+</body>
+</html>
