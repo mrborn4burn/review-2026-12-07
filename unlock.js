@@ -6,8 +6,9 @@
   const button = form.querySelector('button');
   const status = document.querySelector('#status');
   const localOrigin = location.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const accessKey = /^#access=([A-Za-z0-9_-]{32})$/.exec(location.hash)?.[1];
+  const encoder = new TextEncoder();
   const decoder = new TextDecoder('utf-8', { fatal: true });
+  let sealedAccess;
   let deck;
 
   function showStatus(message, error = false) {
@@ -15,16 +16,14 @@
     status.toggleAttribute('data-error', error);
   }
 
-  async function loadDeck() {
-    if (deck) return deck;
-    const response = await fetch('./deck.bin', { credentials: 'omit' });
-    if (!response.ok) throw new Error('Deck download failed');
+  async function loadEncrypted(path, magic) {
+    const response = await fetch(path, { credentials: 'omit' });
+    if (!response.ok) throw new Error('Encrypted file download failed');
     const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.length <= 48 || decoder.decode(bytes.subarray(0, 4)) !== 'MDP1') {
-      throw new Error('Invalid deck format');
+    if (bytes.length <= 48 || decoder.decode(bytes.subarray(0, 4)) !== magic) {
+      throw new Error('Invalid encrypted file format');
     }
-    deck = bytes;
-    return deck;
+    return bytes;
   }
 
   async function decrypt(password, bytes) {
@@ -42,16 +41,11 @@
     showStatus('Откройте эту ссылку по HTTPS в современном браузере.', true);
     return;
   }
-  if (!accessKey) {
-    showStatus('Откройте полную ссылку на презентацию.', true);
-    return;
-  }
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled || !input.value) return;
 
-    const password = new TextEncoder().encode(`${accessKey}\u0000${input.value}`);
+    const password = encoder.encode(input.value);
     input.value = '';
     input.disabled = true;
     button.disabled = true;
@@ -59,10 +53,21 @@
     showStatus('Открываю презентацию…');
 
     let html;
+    let deckSecret;
     try {
-      const bytes = await loadDeck();
-      const decrypted = await decrypt(password, bytes);
-      html = decoder.decode(decrypted);
+      // The password opens the access envelope; its recovered key opens the existing deck.
+      sealedAccess ??= await loadEncrypted('./access.bin', 'MDA1');
+      const access = new Uint8Array(await decrypt(password, sealedAccess));
+      try {
+        if (access.length !== 32) throw new Error('Invalid access envelope');
+        deckSecret = new Uint8Array(access.length + 1 + password.length);
+        deckSecret.set(access);
+        deckSecret.set(password, access.length + 1);
+      } finally {
+        access.fill(0);
+      }
+      deck ??= await loadEncrypted('./deck.bin', 'MDP1');
+      html = decoder.decode(await decrypt(deckSecret, deck));
     } catch (error) {
       if (error.name === 'OperationError') {
         input.setAttribute('aria-invalid', 'true');
@@ -76,6 +81,7 @@
       return;
     } finally {
       password.fill(0);
+      deckSecret?.fill(0);
     }
 
     // The presentation uses its own fragments for the start screen and slide navigation.
