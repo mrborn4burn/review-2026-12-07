@@ -361,10 +361,10 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
 <body data-speaker="natasha">
 <header class="mast"><div class="mast-inner"><div class="identity"><span class="monogram" aria-hidden="true">НС</span><div><small class="brand">WEB.MEDFORD</small><h1>Сценарий Наташи</h1></div></div>
 <div class="tools interactive"><button id="font-down" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button><button id="font-up" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
-<button id="clock-toggle" type="button" aria-pressed="false" aria-label="Запустить секундомер" title="Запустить секундомер"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
+<button id="clock-toggle" type="button" aria-pressed="true" aria-label="Приостановить таймер слайда" title="Приостановить таймер слайда"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
 <div class="workspace"><aside class="rail" id="contents" aria-labelledby="contents-title"><div class="rail-head"><div><h2 id="contents-title">Мои слайды</h2><p class="rail-note">Время по плану · 9:30</p></div><button id="menu-close" class="interactive" type="button" aria-label="Закрыть список слайдов"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <nav aria-label="Слайды докладчика"><ol><li><a class="index-link" href="#slide-1"><span class="index-num">01</span><span class="index-title">IT.medford · Итоги 2026 года</span><em class="index-duration">0:15</em></a></li><li><a class="index-link" href="#slide-2"><span class="index-num">02</span><span class="index-title">CJM доклада</span><em class="index-duration">0:30</em></a></li><li><a class="index-link" href="#slide-4"><span class="index-num">04</span><span class="index-title">Наводим порядок в базе компаний</span><em class="index-duration">1:15</em></a></li><li><a class="index-link" href="#slide-5"><span class="index-num">05</span><span class="index-title">Доработки по сервису в Битрикс24</span><em class="index-duration">1:20</em></a></li><li><a class="index-link" href="#slide-6"><span class="index-num">06</span><span class="index-title">Дали продажам инструменты в Битрикс24</span><em class="index-duration">1:15</em></a></li><li><a class="index-link" href="#slide-8"><span class="index-num">08</span><span class="index-title">Собираем дашборд сквозной аналитики ВЕТ</span><em class="index-duration">1:05</em></a></li><li><a class="index-link" href="#slide-9"><span class="index-num">09</span><span class="index-title">Сохранили доступ к рабочим сервисам</span><em class="index-duration">0:40</em></a></li><li><a class="index-link" href="#slide-10"><span class="index-num">10</span><span class="index-title">Обновили корпоративный Meet Medford</span><em class="index-duration">0:55</em></a></li><li><a class="index-link" href="#slide-11"><span class="index-num">11</span><span class="index-title">Управляем почтой, доступами и серверами внутри компании</span><em class="index-duration">0:45</em></a></li><li><a class="index-link" href="#slide-14"><span class="index-num">14</span><span class="index-title">Как работаем с внутренними заказчиками</span><em class="index-duration">0:15</em></a></li><li><a class="index-link" href="#slide-15"><span class="index-num">15</span><span class="index-title">Летние OKR. План и факт</span><em class="index-duration">0:50</em></a></li><li><a class="index-link" href="#slide-17"><span class="index-num">17</span><span class="index-title">Каким для нас был этот год</span><em class="index-duration">0:20</em></a></li><li><a class="index-link" href="#slide-18"><span class="index-num">18</span><span class="index-title">Спасибо за внимание</span><em class="index-duration">0:05</em></a></li></ol></nav><p class="rail-note">Реплики к слайдам 14–18 предложены для согласования.</p>
-<button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить секундомер</button></aside>
+<button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить таймер слайда</button></aside>
 <main id="script"><section class="slide" id="slide-1" aria-labelledby="slide-1-title">
 <header class="slide-head"><p class="meta"><span class="number">Слайд 1 из 18</span><span class="duration">План 0:15</span></p>
 <h2 id="slide-1-title" tabindex="-1">IT.medford · Итоги 2026 года</h2>
@@ -452,11 +452,14 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   let menuOpen = false;
   let font = fontSizes.includes(Number(read(fontKey))) ? Number(read(fontKey)) : 23;
   let scrollPending = false;
-  let clock = {elapsed: 0, started: 0};
-  try {
-    const saved = JSON.parse(read(prefix + 'clock'));
-    if (saved && [saved.elapsed, saved.started].every(n => Number.isSafeInteger(n) && n >= 0)) clock = saved;
-  } catch { /* A fresh stopwatch is always available. */ }
+  let clock = {elapsed: 0, started: Date.now()};
+  function selectStep(to) {
+    if (steps[to].slide !== steps[index].slide) {
+      clock = {elapsed: 0, started: Date.now()};
+      renderClock();
+    }
+    index = to;
+  }
   function remember() {
     write(prefix + 'place', steps[index].phase.id);
   }
@@ -477,7 +480,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
     const ms = clock.elapsed + (clock.started ? Math.max(0, Date.now() - clock.started) : 0);
     const seconds = Math.floor(ms / 1000);
     byId('clock-value').textContent = Math.floor(seconds/60) + ':' + String(seconds % 60).padStart(2, '0');
-    const label = clock.started ? 'Приостановить секундомер' : 'Запустить секундомер';
+    const label = clock.started ? 'Приостановить таймер слайда' : 'Запустить таймер слайда';
     const button = byId('clock-toggle');
     button.setAttribute('aria-pressed', String(Boolean(clock.started)));
     button.setAttribute('aria-label', label);
@@ -523,7 +526,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   }
   function move(to, announce = true) {
     if (to < 0 || to >= steps.length) return;
-    index = to;
+    selectStep(to);
     render();
     remember();
     urlForStep();
@@ -583,12 +586,10 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   byId('clock-toggle').addEventListener('click', () => {
     if (clock.started) { clock.elapsed += Math.max(0, Date.now() - clock.started); clock.started = 0; }
     else clock.started = Date.now();
-    write(prefix + 'clock', JSON.stringify(clock));
     renderClock();
   });
   byId('clock-reset').addEventListener('click', () => {
     clock = {elapsed: 0, started: 0};
-    write(prefix + 'clock', JSON.stringify(clock));
     renderClock();
     (desktop.matches ? byId('clock-toggle') : byId('menu-close')).focus();
   });
@@ -604,7 +605,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
       visible = i;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = steps.length - 1;
-    if (index !== visible) { index = visible; currentLink(); remember(); urlForStep(); }
+    if (index !== visible) { selectStep(visible); currentLink(); remember(); urlForStep(); }
   }
   window.addEventListener('scroll', () => {
     if (mode === 'all' && !scrollPending) { scrollPending = true; requestAnimationFrame(trackFullText); }

@@ -361,10 +361,10 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
 <body data-speaker="pavel">
 <header class="mast"><div class="mast-inner"><div class="identity"><span class="monogram" aria-hidden="true">ПН</span><div><small class="brand">WEB.MEDFORD</small><h1>Сценарий Павла</h1></div></div>
 <div class="tools interactive"><button id="font-down" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button><button id="font-up" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
-<button id="clock-toggle" type="button" aria-pressed="false" aria-label="Запустить секундомер" title="Запустить секундомер"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
+<button id="clock-toggle" type="button" aria-pressed="true" aria-label="Приостановить таймер слайда" title="Приостановить таймер слайда"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
 <div class="workspace"><aside class="rail" id="contents" aria-labelledby="contents-title"><div class="rail-head"><div><h2 id="contents-title">Мои слайды</h2><p class="rail-note">Время по плану · 7:15</p></div><button id="menu-close" class="interactive" type="button" aria-label="Закрыть список слайдов"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <nav aria-label="Слайды докладчика"><ol><li><a class="index-link" href="#slide-3"><span class="index-num">03</span><span class="index-title">Навели порядок на сайтах компании</span><em class="index-duration">2:00</em></a></li><li><a class="index-link" href="#slide-7"><span class="index-num">07</span><span class="index-title">Коннектор B24-1С</span><em class="index-duration">1:50</em></a></li><li><a class="index-link" href="#slide-12"><span class="index-num">12</span><span class="index-title">Вайб-кодинг доступен каждому сотруднику</span><em class="index-duration">0:45</em></a></li><li><a class="index-link" href="#slide-13"><span class="index-num">13</span><span class="index-title">Меньшей командой решаем задачи быстрее</span><em class="index-duration">0:45</em></a></li><li><a class="index-link" href="#slide-16"><span class="index-num">16</span><span class="index-title">Приоритеты по OKR на первое полугодие 2027</span><em class="index-duration">1:30</em></a></li><li><a class="index-link" href="#slide-17"><span class="index-num">17</span><span class="index-title">Каким для нас был этот год</span><em class="index-duration">0:25</em></a></li></ol></nav>
-<button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить секундомер</button></aside>
+<button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить таймер слайда</button></aside>
 <main id="script"><section class="slide" id="slide-3" aria-labelledby="slide-3-title">
 <header class="slide-head"><p class="meta"><span class="number">Слайд 3 из 18</span><span class="duration">План 2:00</span></p>
 <h2 id="slide-3-title" tabindex="-1">Навели порядок на сайтах компании</h2>
@@ -424,11 +424,14 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   let menuOpen = false;
   let font = fontSizes.includes(Number(read(fontKey))) ? Number(read(fontKey)) : 23;
   let scrollPending = false;
-  let clock = {elapsed: 0, started: 0};
-  try {
-    const saved = JSON.parse(read(prefix + 'clock'));
-    if (saved && [saved.elapsed, saved.started].every(n => Number.isSafeInteger(n) && n >= 0)) clock = saved;
-  } catch { /* A fresh stopwatch is always available. */ }
+  let clock = {elapsed: 0, started: Date.now()};
+  function selectStep(to) {
+    if (steps[to].slide !== steps[index].slide) {
+      clock = {elapsed: 0, started: Date.now()};
+      renderClock();
+    }
+    index = to;
+  }
   function remember() {
     write(prefix + 'place', steps[index].phase.id);
   }
@@ -449,7 +452,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
     const ms = clock.elapsed + (clock.started ? Math.max(0, Date.now() - clock.started) : 0);
     const seconds = Math.floor(ms / 1000);
     byId('clock-value').textContent = Math.floor(seconds/60) + ':' + String(seconds % 60).padStart(2, '0');
-    const label = clock.started ? 'Приостановить секундомер' : 'Запустить секундомер';
+    const label = clock.started ? 'Приостановить таймер слайда' : 'Запустить таймер слайда';
     const button = byId('clock-toggle');
     button.setAttribute('aria-pressed', String(Boolean(clock.started)));
     button.setAttribute('aria-label', label);
@@ -495,7 +498,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   }
   function move(to, announce = true) {
     if (to < 0 || to >= steps.length) return;
-    index = to;
+    selectStep(to);
     render();
     remember();
     urlForStep();
@@ -555,12 +558,10 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   byId('clock-toggle').addEventListener('click', () => {
     if (clock.started) { clock.elapsed += Math.max(0, Date.now() - clock.started); clock.started = 0; }
     else clock.started = Date.now();
-    write(prefix + 'clock', JSON.stringify(clock));
     renderClock();
   });
   byId('clock-reset').addEventListener('click', () => {
     clock = {elapsed: 0, started: 0};
-    write(prefix + 'clock', JSON.stringify(clock));
     renderClock();
     (desktop.matches ? byId('clock-toggle') : byId('menu-close')).focus();
   });
@@ -576,7 +577,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
       visible = i;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = steps.length - 1;
-    if (index !== visible) { index = visible; currentLink(); remember(); urlForStep(); }
+    if (index !== visible) { selectStep(visible); currentLink(); remember(); urlForStep(); }
   }
   window.addEventListener('scroll', () => {
     if (mode === 'all' && !scrollPending) { scrollPending = true; requestAnimationFrame(trackFullText); }
