@@ -1,146 +1,615 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Сценарий Павла · Итоги 2026</title>
-<style>
-  :root {
-    color-scheme: dark;
-    --background: #10202d;
-    --surface: #182d3c;
-    --text: #edf6fc;
-    --muted: #bfd3df;
-    --accent: #a8e5e1;
-    --line: #365264;
-    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#101c24">
+<title>Сценарий Павла · Итоги 2026</title><style>:root {
+  color-scheme: dark;
+  --bg: #0c171e;
+  --sheet: #12222b;
+  --sheet-raised: #1b303a;
+  --rule: #30434b;
+  --text: #f0f3f1;
+  --subtle: #a7b9be;
+  --mint: #a9e5d5;
+  --mint-ink: #0f332e;
+  --gold: #f3cd95;
+  --reader-size: 23px;
+  --page-width: 1232px;
+  --rail-width: 304px;
+  --mast-height: 77px;
+  --reader-gutter: clamp(24px, 4vw, 68px);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--mast-height) + env(safe-area-inset-top) + 1rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0, #12252d 0, transparent 37rem) no-repeat, var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+[hidden], body:not(.enhanced) .interactive, body:not(.enhanced) .phase-meta { display: none !important; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { font: inherit; color: inherit; }
+button:enabled { cursor: pointer; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+button:disabled { opacity: .43; cursor: default; }
+button svg, .cue svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding-top: env(safe-area-inset-top);
+  background: #101e26;
+  border-bottom: 1px solid var(--rule);
+}
+.mast-inner {
+  width: min(100%, var(--page-width));
+  min-height: var(--mast-height);
+  margin-inline: auto;
+  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.identity, .tools { display: flex; align-items: center; min-width: 0; }
+.identity { gap: 12px; }
+.identity > div { min-width: 0; }
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  color: var(--mint);
+  background: #24413f;
+  box-shadow: inset 0 0 0 1px #385952;
+  font-size: 18px;
+  font-weight: 700;
+}
+.brand {
+  display: block;
+  color: var(--mint);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  line-height: 1.45;
+}
+h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.15; }
+.tools { gap: 3px; }
+.tools button, #menu-close, #menu-toggle, #prev, #mode-toggle, #clock-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+}
+.tools button { padding: 0 8px; color: #d7e3e3; font-size: 15px; font-weight: 620; }
+#font-down, #font-up { letter-spacing: -.06em; }
+#font-up { font-size: 18px; }
+#clock-toggle {
+  margin-inline-start: 8px;
+  padding-inline: 12px;
+  border-color: var(--rule);
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+#clock-toggle[aria-pressed="true"] { border-color: #537c70; background: #1d3832; }
+#clock-toggle svg { width: 15px; height: 15px; }
+.workspace { max-width: var(--page-width); margin-inline: auto; }
+.rail {
+  padding: 26px max(22px, env(safe-area-inset-right)) 22px max(22px, env(safe-area-inset-left));
+  background: #101d25;
+  color: var(--subtle);
+}
+.rail-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.rail-head h2 { margin: 0; color: var(--text); font-size: 18px; font-weight: 660; letter-spacing: -.025em; }
+.rail nav ol { list-style: none; padding: 0; margin: 10px 0 16px; }
+.index-link {
+  display: grid;
+  grid-template-columns: 2.2ch 1fr auto;
+  gap: 11px;
+  align-items: baseline;
+  padding: 11px 10px;
+  min-height: 44px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.index-num { color: #9db4b7; font-size: 13px; font-weight: 630; font-variant-numeric: tabular-nums; }
+.index-title { min-width: 0; overflow-wrap: anywhere; color: #d4dfdf; font-size: 14.5px; line-height: 1.4; }
+.index-duration { font-size: 12px; font-style: normal; color: var(--subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.index-link[aria-current="location"] { background: #213e3c; }
+.index-link[aria-current="location"] .index-num, .index-link[aria-current="location"] .index-title { color: #c6f5e8; font-weight: 660; }
+.rail-note { margin: 16px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; }
+.rail-head .rail-note { margin: 3px 0 0; padding: 0; border: 0; }
+#mode-toggle, #clock-reset { padding: 8px 11px; color: #d1e1e2; font-size: 13px; line-height: 1.3; }
+#mode-toggle { background: var(--sheet-raised); }
+#clock-reset { color: var(--subtle); }
+#script {
+  min-width: 0;
+  padding: 26px max(20px, env(safe-area-inset-right)) 48px max(20px, env(safe-area-inset-left));
+}
+.slide { margin-inline: auto; max-width: 780px; }
+.slide + .slide { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.enhanced[data-mode="stage"] .slide { margin-top: 0; padding-top: 0; border-top: 0; }
+.slide-head { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 8px; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.number { color: var(--mint); }
+.duration { color: var(--subtle); }
+.duration::before { content: ''; display: inline-block; vertical-align: middle; width: 3px; height: 3px; margin-right: 12px; background: #7d9699; border-radius: 50%; }
+.slide-head h2 { margin: 0; color: var(--text); font-size: clamp(27px, 4.1vw, 48px); line-height: 1.12; font-weight: 660; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
+.phase-meta { display: flex; align-items: center; gap: 12px; margin-top: 15px; color: var(--subtle); }
+.phase-count { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.phase-progress { display: block; width: 78px; height: 3px; border: 0; border-radius: 10px; appearance: none; overflow: hidden; color: var(--mint); background: #344a51; }
+.phase-progress::-webkit-progress-bar { background: #344a51; }
+.phase-progress::-webkit-progress-value { background: var(--mint); border-radius: 10px; }
+.phase-progress::-moz-progress-bar { background: var(--mint); border-radius: 10px; }
+.enhanced[data-mode="all"] .phase-meta { display: none; }
+.phase + .phase { margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--rule); }
+.enhanced[data-mode="stage"] .phase { margin-top: 0; padding-top: 0; border-top: none; }
+.phase h3 { margin: 0 0 18px; color: #bbcecd; font-size: 15px; line-height: 1.45; font-weight: 550; letter-spacing: .004em; }
+.line {
+  margin: 0 0 .76em;
+  color: #f1f3ee;
+  font-size: var(--reader-size);
+  line-height: 1.52;
+  font-weight: 460;
+  letter-spacing: -.013em;
+  overflow-wrap: anywhere;
+}
+.line:last-child { margin-bottom: 0; }
+.cue {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 4px 6px;
+  align-items: center;
+  padding: 12px 15px;
+  margin: 0 0 19px;
+  border: 1px solid #44473c;
+  border-radius: 10px;
+  background: #252b29;
+  color: #eddfc9;
+  font-size: clamp(15px, calc(var(--reader-size) * .68), 20px);
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.cue strong { color: var(--gold); font-size: .79em; font-weight: 720; letter-spacing: .018em; }
+.cue svg { width: 15px; height: 15px; color: var(--gold); }
+.cue > span { grid-column: 1 / -1; }
+.cue.after { margin: 20px 0 0; background: #212a2b; border-color: #394645; color: #e2ded1; }
+.transport {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--rule);
+  background: #111f27;
+}
+.transport-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: var(--page-width);
+  min-height: 68px;
+  margin-inline: auto;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+}
+.transport button { font-size: 15px; font-weight: 650; line-height: 1.22; }
+#menu-toggle { margin-right: auto; padding: 0 9px; color: #d4e5e3; }
+#prev { background: #1d3039; border-color: #344952; color: #d5e5e3; }
+#next, #return-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 15px;
+  border: 1px solid #afe6d7;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+#next-label { text-align: center; }
+#menu-close { color: #d1e3e3; font-size: 22px; background: var(--sheet-raised); }
+#scrim { display: none; }
+.enhanced #script { padding-bottom: calc(105px + env(safe-area-inset-bottom)); }
+@media (hover: hover) {
+  .index-link:hover, #menu-toggle:hover, #clock-reset:hover, .tools button:enabled:hover { background: #263a40; }
+  #prev:enabled:hover, #menu-close:hover, #mode-toggle:hover { background: #2a4048; }
+  #next:enabled:hover, #return-stage:enabled:hover { background: #c7f5e8; }
+}
+@media (max-width: 899px) {
+  :root { --mast-height: 64px; }
+  .mast-inner { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+  .identity { gap: 9px; }
+  .monogram { width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+  .brand { font-size: 9px; }
+  h1 { font-size: 17px; }
+  .tools { gap: 0; }
+  #clock-toggle { margin-left: 3px; padding-inline: 8px; gap: 5px; }
+  .enhanced .rail { display: none; }
+  .enhanced.menu-open { overflow: hidden; }
+  .enhanced.menu-open .rail {
+    display: block;
+    position: fixed;
+    z-index: 8;
+    left: max(0px, calc((100% - 560px) / 2));
+    right: max(0px, calc((100% - 560px) / 2));
+    bottom: 0;
+    max-height: 82vh;
+    max-height: min(82dvh, 760px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-top: 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    border: 1px solid var(--rule);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 42px #041014b8;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font: 19px/1.57 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  .measure { width: min(100% - 28px, 43rem); margin-inline: auto; }
-  header { padding: 1.85rem 0 1.15rem; }
-  header p { margin: .35rem 0 0; color: var(--muted); font-size: .96rem; }
-  h1, h2, h3 { line-height: 1.16; }
-  h1 { margin: 0; font-size: clamp(1.65rem, 6vw, 2.35rem); letter-spacing: -.025em; }
-  h2 { margin: .2rem 0 1.1rem; font-size: clamp(1.4rem, 5.7vw, 1.9rem); letter-spacing: -.02em; }
-  h3 { margin: 1.2rem 0 .5rem; font-size: 1rem; color: var(--accent); }
-  .jump {
+  .menu-open .rail-head {
     position: sticky;
-    z-index: 1;
     top: 0;
-    padding-block: calc(.42rem + env(safe-area-inset-top)) .42rem;
-    background: #10202df5;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    z-index: 1;
+    min-height: 61px;
+    background: #101d25;
+    border-bottom: 1px solid var(--rule);
   }
-  .jump ol {
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    gap: .24rem;
-    margin-block: 0;
+  .menu-open #scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    width: 100%;
+    height: 100%;
     padding: 0;
-    list-style: none;
+    border: 0;
+    background: #040c11b8;
   }
-  .jump a {
-    display: grid;
-    min-height: 44px;
-    place-items: center;
-    border-radius: .45rem;
-    background: var(--surface);
-    color: var(--accent);
-    text-decoration: none;
-    font: 700 1rem/1 system-ui, sans-serif;
+  #script { max-width: 760px; margin-inline: auto; }
+  .transport-inner { max-width: 760px; }
+  .index-title { font-size: 16px; }
+}
+@media (max-width: 470px) {
+  #script { padding-top: 21px; }
+  #next { min-width: 114px; }
+  .slide-head { margin-bottom: 17px; padding-bottom: 15px; }
+}
+@media (max-width: 379px) {
+  .mast-inner { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); gap: 5px; }
+  .monogram { display: none; }
+  .tools button { padding-inline: 4px; }
+  h1 { font-size: 16px; }
+  .transport-inner { gap: 6px; padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right)); }
+  #menu-toggle { padding-inline: 4px; }
+  #next { min-width: 95px; padding-inline: 10px; }
+}
+@media (min-width: 900px) {
+  .workspace { display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr); align-items: start; }
+  .rail {
+    position: sticky;
+    top: calc(var(--mast-height) + env(safe-area-inset-top));
+    max-height: calc(100vh - var(--mast-height) - env(safe-area-inset-top));
+    max-height: calc(100dvh - var(--mast-height) - env(safe-area-inset-top));
+    min-height: calc(100vh - var(--mast-height) - env(safe-area-inset-top));
+    min-height: calc(100dvh - var(--mast-height) - env(safe-area-inset-top));
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #42575d transparent;
+    border-right: 1px solid var(--rule);
   }
-  .jump a:hover { background: #254456; }
-  .jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  main { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
-  section { padding: 1.5rem 0 1.35rem; border-bottom: 1px solid var(--line); }
-  section:last-child { border-bottom: 0; }
-  section:target h2 { color: var(--accent); }
-  .slide-number { margin: 0; color: var(--accent); font-size: .88rem; font-weight: 700; }
-  .line { margin: 0 0 .8rem; }
-  .cue {
-    margin: .35rem 0 .95rem;
-    padding: .65rem .8rem;
-    border-radius: .5rem;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.45;
+  #menu-close, #menu-toggle, #scrim { display: none !important; }
+  #script { padding: 42px var(--reader-gutter) 64px; }
+  .phase h3 { font-size: 17px; }
+  .cue { padding: 14px 18px; }
+  .transport { left: max(var(--rail-width), calc((100vw - var(--page-width)) / 2 + var(--rail-width))); }
+  .transport-inner { max-width: none; margin: 0; min-height: 75px; padding-inline: var(--reader-gutter) max(var(--reader-gutter), calc((100vw - var(--page-width)) / 2 + var(--reader-gutter))); }
+  #prev { min-width: 48px; min-height: 48px; }
+  #next, #return-stage { min-width: 168px; min-height: 48px; }
+}
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: #121b1e; font: 11pt/1.45 system-ui, sans-serif; }
+  .mast { position: static; background: none; padding: 0 0 8pt; border-bottom: 1pt solid #536566; }
+  .mast-inner { min-height: 0; padding: 0; }
+  .identity { gap: 0; }
+  .brand { color: #325f55; }
+  h1, .slide-head h2 { color: #121b1e; }
+  .monogram, .tools, .rail, .transport, .interactive, #scrim, .phase-meta, .sr-only { display: none !important; }
+  .workspace { display: block; }
+  #script, .enhanced #script { max-width: none; padding: 0; margin: 0; }
+  .slide, .phase, .slide[hidden], .phase[hidden] { display: block !important; }
+  .slide, .slide + .slide, .enhanced[data-mode="stage"] .slide { max-width: none; margin: 16pt 0 0; padding-top: 0; border: 0; }
+  .slide-head { break-inside: avoid; break-after: avoid; border: 0; margin: 0 0 8pt; padding: 0; }
+  .slide-head h2 { font-size: 18pt; }
+  .meta, .number, .duration { color: #30544f; font-size: 9pt; }
+  .phase + .phase, .enhanced[data-mode="stage"] .phase + .phase { margin-top: 10pt; padding-top: 0; border: 0; }
+  .phase h3 { break-after: avoid; margin: 0 0 5pt; color: #3e5554; font-size: 10pt; }
+  .line { color: #121b1e; font-size: 12pt; widows: 2; orphans: 2; }
+  .cue, .cue.after { padding: 4pt 7pt; gap: 1pt; margin: 5pt 0; border: .5pt solid #aeb9b5; border-radius: 2pt; color: #283e39; background: none; font-size: 10pt; break-inside: avoid; }
+  .cue strong { color: #3f5350; }
+}
+</style></head>
+<body data-speaker="pavel">
+<header class="mast"><div class="mast-inner"><div class="identity"><span class="monogram" aria-hidden="true">ПН</span><div><small class="brand">WEB.MEDFORD</small><h1>Сценарий Павла</h1></div></div>
+<div class="tools interactive"><button id="font-down" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button><button id="font-up" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
+<button id="clock-toggle" type="button" aria-pressed="false" aria-label="Запустить секундомер" title="Запустить секундомер"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
+<div class="workspace"><aside class="rail" id="contents" aria-labelledby="contents-title"><div class="rail-head"><div><h2 id="contents-title">Мои слайды</h2><p class="rail-note">Время по плану · 7:15</p></div><button id="menu-close" class="interactive" type="button" aria-label="Закрыть список слайдов"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<nav aria-label="Слайды докладчика"><ol><li><a class="index-link" href="#slide-3"><span class="index-num">03</span><span class="index-title">Навели порядок на сайтах компании</span><em class="index-duration">2:00</em></a></li><li><a class="index-link" href="#slide-7"><span class="index-num">07</span><span class="index-title">Коннектор B24-1С</span><em class="index-duration">1:50</em></a></li><li><a class="index-link" href="#slide-12"><span class="index-num">12</span><span class="index-title">Вайб-кодинг доступен каждому сотруднику</span><em class="index-duration">0:45</em></a></li><li><a class="index-link" href="#slide-13"><span class="index-num">13</span><span class="index-title">Меньшей командой решаем задачи быстрее</span><em class="index-duration">0:45</em></a></li><li><a class="index-link" href="#slide-16"><span class="index-num">16</span><span class="index-title">Приоритеты по OKR на первое полугодие 2027</span><em class="index-duration">1:30</em></a></li><li><a class="index-link" href="#slide-17"><span class="index-num">17</span><span class="index-title">Каким для нас был этот год</span><em class="index-duration">0:25</em></a></li></ol></nav>
+<button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить секундомер</button></aside>
+<main id="script"><section class="slide" id="slide-3" aria-labelledby="slide-3-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 3 из 18</span><span class="duration">План 2:00</span></p>
+<h2 id="slide-3-title" tabindex="-1">Навели порядок на сайтах компании</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="11" value="1"></progress></div></header>
+<article class="phase" id="slide-3-step-1"><h3>0:00–0:35 · Четыре сайта и квиз Medford Vet</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Когда Наташа закончила CJM на слайде 2, нажми →. Дождись, пока на слайде 3 появятся четыре логотипа.</span></p><p class="line">Спасибо, Наташ. В этом году мы сосредоточились на четырёх сайтах — Mindray Online, Medford.ru, Medford Store и Medford Vet. Ускорили загрузку всех четырёх.</p><p class="line">На Medford Vet сделали простой квиз для постоянных клиентов, чтобы они могли сами заказать реагенты.</p></article><article class="phase" id="slide-3-step-2"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Откроется попап Medford Vet. На первом кадре покажи кнопку «Начать подбор».</span></p><p class="line">Вот как выглядит квиз.</p></article><article class="phase" id="slide-3-step-3"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. На втором кадре покажи окно ввода ИНН.</span></p><p class="line">Клиент указывает ИНН, и для него подтягиваются его цены.</p></article><article class="phase" id="slide-3-step-4"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. На третьем кадре покажи выбор количества и кнопку корзины. Это демонстрационный пример.</span></p><p class="line">Дальше он выбирает реагенты, а счёт на оплату формируется автоматически через 1С.</p><p class="line">Основную работу провели на Mindray Online и Medford.ru. Сейчас покажу вам итоги.</p></article><article class="phase" id="slide-3-step-5"><h3>0:35–1:10 · Mindray Online и Medford Store</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Квиз закроется, логотип Mindray увеличится и откроется экран результатов двух проектов.</span></p><p class="line">На Mindray Online мы полностью переработали дизайн и посмотрели, как клиенты ищут запчасти. Сократили путь до нужной детали. Каталог тоже вырос — было около двух тысяч товаров, стало около восьми.</p><p class="line">На этой же основе собрали Medford Store, магазин запчастей и сервиса для разных марок. Он готов к запуску. После стратсессии ждём согласования открытия между Петром Владимировичем и Алексеем Ефременко.</p></article><article class="phase" id="slide-3-step-6"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Откроется галерея Mindray Online, кадр 1 из 2. Покажи главную и кнопку перехода в каталог.</span></p><p class="line">С главной сразу переходим в каталог.</p></article><article class="phase" id="slide-3-step-7"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Кадр 2 из 2. Покажи верхнюю строку поиска и фильтры под ней.</span></p><p class="line">Здесь ищем по артикулу и фильтруем по модели оборудования или бренду.</p></article><article class="phase" id="slide-3-step-8"><h3>1:10–2:00 · Medford.ru и передача слова</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Галерея Mindray закроется и откроется экран результатов Medford.ru. Ты всё ещё на слайде 3.</span></p><p class="line">На Medford.ru добавили экспертные материалы в категории и карточки ходовых товаров. Внесли SEO-правки и ускорили сайт.</p></article><article class="phase" id="slide-3-step-9"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Галерея Medford.ru, кадр 1 из 3. Покажи баннер на главной.</span></p><p class="line">Вот как теперь выглядит главная.</p></article><article class="phase" id="slide-3-step-10"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Кадр 2 из 3. Покажи категорию аппаратов ИВЛ.</span></p><p class="line">В каталоге можно сравнить аппараты и сузить выбор.</p></article><article class="phase" id="slide-3-step-11"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Кадр 3 из 3. Покажи карточку аппарата: ключевые возможности и кнопку «Запросить КП».</span></p><p class="line">В карточке — характеристики и запрос КП.</p><p class="line">Для части клиентов сайт — первое знакомство с нами. Теперь им проще выбрать оборудование и оставить заявку. Дальше заявка попадает в CRM. Наташ, тебе слово.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>После передачи слова нажми → один раз. Галерея закроется и откроется слайд 4 про базу компаний в CRM.</span></p></article></section><section class="slide" id="slide-7" aria-labelledby="slide-7-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 7 из 18</span><span class="duration">План 1:50</span></p>
+<h2 id="slide-7-title" tabindex="-1">Коннектор B24-1С</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="4" value="1"></progress></div></header>
+<article class="phase" id="slide-7-step-1"><h3>0:00–0:35 · Экономия времени</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Дождись, пока Наташа закончит слайд 6. Если открыт последний кадр про подготовку КП, один → откроет слайд 7. Начинай, когда виден экран с замером времени.</span></p><p class="line">Раньше на счёт и договор у менеджера уходило около сорока минут, у помощника — около пятнадцати. Сейчас любой из них получает результат за три минуты. Отдельное обучение не нужно. На тот же объём документов уходит меньше оплачиваемых часов. Это даёт возможность снизить ФОТ.</p><p class="line">Раньше всё переносили между Битрикс24 и 1С вручную. Теперь коннектор сопоставляет записи по ID и возвращает документы в нужную сделку.</p></article><article class="phase" id="slide-7-step-2"><h3>0:35–1:20 · Как запустили</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Откроется экран с этапами запуска. Пока говоришь про сроки, держи его открытым.</span></p><p class="line">Полтора года эту задачу вёл внешний исполнитель. Когда её передали нам, я решил написать коннектор с нуля под наши процессы. С ИИ первую рабочую версию сделали за две недели, затем два месяца тестировали её в закрытом режиме.</p><p class="line">Своё решение можно быстро менять и в Битрикс24, и в 1С. Помощники уже им пользуются. Следующий шаг — передать коннектор менеджерам на тестирование.</p></article><article class="phase" id="slide-7-step-3"><h3>1:20–1:50 · Рабочий экран и передача слова</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. Откроется первый скриншот внутри карточки сделки Битрикс24.</span></p><p class="line">Вот карточка сделки. Здесь проверяем данные и запускаем оформление.</p></article><article class="phase" id="slide-7-step-4"><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Нажми →. На втором скриншоте покажи счёт и договор, прикреплённые к сделке.</span></p><p class="line">А сюда из 1С возвращаются готовые счёт и договор. Наташ, дальше тебе слово про аналитику.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>После передачи слова нажми →. Откроется слайд 8 со сводкой по аналитике ВЕТ. Галерею дашборда дальше открывает Наташа, когда понадобится.</span></p></article></section><section class="slide" id="slide-12" aria-labelledby="slide-12-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 12 из 18</span><span class="duration">План 0:45</span></p>
+<h2 id="slide-12-title" tabindex="-1">Вайб-кодинг доступен каждому сотруднику</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="1" value="1"></progress></div></header>
+<article class="phase" id="slide-12-step-1"><h3>0:45 · Как сотрудники используют ИИ</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>После блока Наташи про инфраструктуру перейди на слайд 12. Здесь один экран. По ходу реплики покажи сначала GPT Medford и Битрикс24 Вайбкод, потом примеры внизу.</span></p><p class="line">В этом году сотрудники получили возможность делать свои приложения с ИИ, даже если никогда не программировали. Для текстов есть бесплатный GPT Medford. Для отчётов, дашбордов и приложений — платный Битрикс24 Вайбкод. Там уже работает дашборд ВЕТ, который показывала Наташа.</p><p class="line">У коллег уже есть свои проекты. Пётр Владимирович сделал Wiki-бота, а Виктория Иванова из HR — бегового и шахматных ботов в Telegram.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>После примеров нажми →. Откроется слайд 13 про команду.</span></p></article></section><section class="slide" id="slide-13" aria-labelledby="slide-13-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 13 из 18</span><span class="duration">План 0:45</span></p>
+<h2 id="slide-13-title" tabindex="-1">Меньшей командой решаем задачи быстрее</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="1" value="1"></progress></div></header>
+<article class="phase" id="slide-13-step-1"><h3>0:45 · Как изменилась команда</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Оставь на экране слайд 13. На словах про быстрые правки покажи третий блок. Цитата Петра Владимировича внизу.</span></p><p class="line">Раньше задачи ходили между внутренним IT, внешней WEB-командой и подрядчиками. Мы объединили IT и WEB и вернули разработку внутрь.</p><p class="line">У каждого проекта есть стейкхолдер, который держит связь с заказчиком и маркетингом. Срочную задачу сразу берёт тот, у кого нужная компетенция. Ответственный фиксирует результат в Битрикс24. Так мы быстрее согласовываем и выпускаем правки. Это тот самый принцип «малых эффективных команд», о котором Пётр Владимирович говорил на зимней стратсессии. Наташ, тебе слово.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>Нажми →. Слайды 14 про внутренних заказчиков и 15 про план и факт ведёт Наташа. Вернись к своему тексту после её итогов.</span></p></article></section><section class="slide" id="slide-16" aria-labelledby="slide-16-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 16 из 18</span><span class="duration">План 1:30</span></p>
+<h2 id="slide-16-title" tabindex="-1">Приоритеты по OKR на первое полугодие 2027</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="2" value="1"></progress></div></header>
+<article class="phase" id="slide-16-step-1"><h3>0:00–0:45 · Сайты и заявки</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>После Наташиных итогов на слайде 15 нажми →. На первом экране слайда 16 должны быть три карточки по сайтам.</span></p><p class="line">На первое полугодие три приоритета по сайтам. После согласования с Петром Владимировичем и Алексеем Ефременко открываем Medford Store и вместе с маркетингом начинаем продвижение.</p><p class="line">По Medford.ru вместе с маркетингом хотим удвоить конверсию в заявку. Сначала согласуем в Roistat сегмент и исходный уровень.</p><p class="line">Сайт аренды переносим на нашу админку. Хотим ускорить сам сайт и его поддержку, а контент обновлять с помощью ИИ через внутренний MCP-сервер.</p></article><article class="phase" id="slide-16-step-2"><h3>0:45–1:30 · CRM, аналитика и ВЕТ-софт</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>После фразы про сайт аренды нажми →. Откроется второй экран слайда 16: CRM, аналитика и ВЕТ-софт.</span></p><p class="line">По CRM хотим, чтобы коннектором пользовались все менеджеры и помощники. Конструктор КП встраиваем в Битрикс24 и настраиваем под отделы. Дашборд ВЕТ дорабатываем и разворачиваем в остальных подразделениях.</p><p class="line">По ВЕТ-софту определим стейкхолдера и согласуем с ним видение. Покажем продукт клиникам и запустим пилот. К концу полугодия две клиники должны уже работать в нашем софте на внутреннем или внешнем тестировании.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>После последней фразы нажми →. Откроется слайд 17. Передай слово Наташе для начала общих итогов.</span></p></article></section><section class="slide" id="slide-17" aria-labelledby="slide-17-title">
+<header class="slide-head"><p class="meta"><span class="number">Слайд 17 из 18</span><span class="duration">План 0:25</span></p>
+<h2 id="slide-17-title" tabindex="-1">Каким для нас был этот год</h2>
+<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="1" value="1"></progress></div></header>
+<article class="phase" id="slide-17-step-1"><h3>0:25 · Мой итог года</h3><p class="cue before"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>Перед репликой</strong> <span>Дождись своего слова от Наташи. Оставь на экране общие итоги команды — твой блок слева внизу.</span></p><p class="line">Для меня главный итог — коллеги из разных отделов уже сами делают приложения, которые снимают с них рутину. Я включился в разработку, команда разработки сократилась с пяти до двух человек, снизился ФОТ. И при этом внедряем изменения быстрее.</p><p class="cue after"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><strong>После реплики</strong> <span>После своей реплики передай слово Наташе. Когда она закончит общие итоги, нажми → и дождись, пока верхние вкладки плавно уйдут. Финальный слайд говорит Наташа.</span></p></article></section></main></div>
+<div id="scrim" class="scrim" hidden></div>
+<nav class="transport interactive" aria-label="Управление сценарием"><div class="transport-inner">
+<button id="menu-toggle" type="button" aria-controls="contents" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Слайды</span></button>
+<button id="prev" type="button" aria-label="Предыдущая реплика" title="Предыдущая реплика"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+<button id="next" type="button"><span id="next-label">Дальше</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+<button id="return-stage" type="button" hidden>К режиму выступления</button></div></nav>
+<p id="reader-status" class="sr-only" aria-live="polite"></p>
+<script>
+(() => {
+  'use strict';
+  const body = document.body;
+  const byId = id => document.getElementById(id);
+  const slides = [...document.querySelectorAll('#script .slide')];
+  const steps = slides.flatMap((slide, slideIndex) =>
+    [...slide.querySelectorAll('.phase')].map((phase, phaseIndex) => ({slide, slideIndex, phase, phaseIndex}))
+  );
+  const links = [...document.querySelectorAll('.index-link')];
+  const totalBySlide = slides.map(slide => slide.querySelectorAll('.phase').length);
+  const drawer = byId('contents');
+  const desktop = matchMedia('(min-width: 900px)');
+  const prefix = 'medford-speech-2026-' + body.dataset.speaker + '-';
+  const fontKey = 'medford-speech-reader-font';
+  const fontSizes = [19, 21, 23, 26, 30, 34];
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } };
+  function locate(anchor) {
+    return steps.findIndex(({slide, phase}) => anchor === slide.id || anchor === phase.id);
   }
-  .cue strong { color: var(--accent); }
-  @media print {
-    :root { color-scheme: light; }
-    body { background: white; color: black; font-size: 13pt; }
-    h3, .slide-number, header p, .cue, .cue strong { color: #244457; }
-    .cue { background: #edf3f7; }
-    .jump { display: none; }
-    .measure { width: 100%; }
-    h2, h3 { break-after: avoid; }
+  const requested = locate(location.hash.slice(1));
+  let index = requested < 0 ? Math.max(0, locate(read(prefix + 'place'))) : requested;
+  let mode = 'stage';
+  let menuOpen = false;
+  let font = fontSizes.includes(Number(read(fontKey))) ? Number(read(fontKey)) : 23;
+  let scrollPending = false;
+  let clock = {elapsed: 0, started: 0};
+  try {
+    const saved = JSON.parse(read(prefix + 'clock'));
+    if (saved && [saved.elapsed, saved.started].every(n => Number.isSafeInteger(n) && n >= 0)) clock = saved;
+  } catch { /* A fresh stopwatch is always available. */ }
+  function remember() {
+    write(prefix + 'place', steps[index].phase.id);
   }
-</style>
-</head>
-<body>
-<header class="measure">
-  <h1>Сценарий Павла</h1>
-  <p>IT.medford · Итоги 2026</p>
-  <p>Реплики читаются вслух. Плашки «Действие» подсказывают, что сделать во время показа.</p>
-</header>
-<nav class="jump" aria-label="Перейти к слайду">
-  <ol class="measure"><li><a href="#slide-3" aria-label="Слайд 3. Навели порядок на сайтах компании">3</a></li><li><a href="#slide-7" aria-label="Слайд 7. Коннектор B24-1С">7</a></li><li><a href="#slide-12" aria-label="Слайд 12. Вайб-кодинг доступен каждому сотруднику">12</a></li><li><a href="#slide-13" aria-label="Слайд 13. Меньшей командой решаем задачи быстрее">13</a></li><li><a href="#slide-16" aria-label="Слайд 16. Приоритеты по OKR на первое полугодие 2027">16</a></li><li><a href="#slide-17" aria-label="Слайд 17. Каким для нас был этот год">17</a></li></ol>
-</nav>
-<main class="measure">
-  <section id="slide-3" aria-labelledby="slide-3-title">
-    <p class="slide-number">Слайд 3 · 2:00</p>
-    <h2 id="slide-3-title">Навели порядок на сайтах компании</h2>
-    <h3>0:00–0:35 · Четыре сайта и квиз Medford Vet</h3><p class="cue"><strong>Действие.</strong> Когда Наташа закончила CJM на слайде 2, нажми →. Дождись, пока на слайде 3 появятся четыре логотипа.</p><p class="line">Спасибо, Наташ. В этом году мы сосредоточились на четырёх сайтах — Mindray Online, Medford.ru, Medford Store и Medford Vet. Ускорили загрузку всех четырёх.</p><p class="line">На Medford Vet сделали простой квиз для постоянных клиентов, чтобы они могли сами заказать реагенты.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Откроется попап Medford Vet. На первом кадре покажи кнопку «Начать подбор».</p><p class="line">Вот как выглядит квиз.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. На втором кадре покажи окно ввода ИНН.</p><p class="line">Клиент указывает ИНН, и для него подтягиваются его цены.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. На третьем кадре покажи выбор количества и кнопку корзины. Это демонстрационный пример.</p><p class="line">Дальше он выбирает реагенты, а счёт на оплату формируется автоматически через 1С.</p><p class="line">Основную работу провели на Mindray Online и Medford.ru. Сейчас покажу вам итоги.</p>
-<h3>0:35–1:10 · Mindray Online и Medford Store</h3><p class="cue"><strong>Действие.</strong> Нажми →. Квиз закроется, логотип Mindray увеличится и откроется экран результатов двух проектов.</p><p class="line">На Mindray Online мы полностью переработали дизайн и посмотрели, как клиенты ищут запчасти. Сократили путь до нужной детали. Каталог тоже вырос — было около двух тысяч товаров, стало около восьми.</p><p class="line">На этой же основе собрали Medford Store, магазин запчастей и сервиса для разных марок. Он готов к запуску. После стратсессии ждём согласования открытия между Петром Владимировичем и Алексеем Ефременко.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Откроется галерея Mindray Online, кадр 1 из 2. Покажи главную и кнопку перехода в каталог.</p><p class="line">С главной сразу переходим в каталог.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Кадр 2 из 2. Покажи верхнюю строку поиска и фильтры под ней.</p><p class="line">Здесь ищем по артикулу и фильтруем по модели оборудования или бренду.</p>
-<h3>1:10–2:00 · Medford.ru и передача слова</h3><p class="cue"><strong>Действие.</strong> Нажми →. Галерея Mindray закроется и откроется экран результатов Medford.ru. Ты всё ещё на слайде 3.</p><p class="line">На Medford.ru добавили экспертные материалы в категории и карточки ходовых товаров. Внесли SEO-правки и ускорили сайт.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Галерея Medford.ru, кадр 1 из 3. Покажи баннер на главной.</p><p class="line">Вот как теперь выглядит главная.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Кадр 2 из 3. Покажи категорию аппаратов ИВЛ.</p><p class="line">В каталоге можно сравнить аппараты и сузить выбор.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. Кадр 3 из 3. Покажи карточку аппарата: ключевые возможности и кнопку «Запросить КП».</p><p class="line">В карточке — характеристики и запрос КП.</p><p class="line">Для части клиентов сайт — первое знакомство с нами. Теперь им проще выбрать оборудование и оставить заявку. Дальше заявка попадает в CRM. Наташ, тебе слово.</p><p class="cue"><strong>Действие.</strong> После передачи слова нажми → один раз. Галерея закроется и откроется слайд 4 про базу компаний в CRM.</p>
-  </section>
-  <section id="slide-7" aria-labelledby="slide-7-title">
-    <p class="slide-number">Слайд 7 · 1:50</p>
-    <h2 id="slide-7-title">Коннектор B24-1С</h2>
-    <h3>0:00–0:35 · Экономия времени</h3><p class="cue"><strong>Действие.</strong> Дождись, пока Наташа закончит слайд 6. Если открыт последний кадр про подготовку КП, один → откроет слайд 7. Начинай, когда виден экран с замером времени.</p><p class="line">Раньше на счёт и договор у менеджера уходило около сорока минут, у помощника — около пятнадцати. Сейчас любой из них получает результат за три минуты. Отдельное обучение не нужно. На тот же объём документов уходит меньше оплачиваемых часов. Это даёт возможность снизить ФОТ.</p><p class="line">Раньше всё переносили между Битрикс24 и 1С вручную. Теперь коннектор сопоставляет записи по ID и возвращает документы в нужную сделку.</p>
-<h3>0:35–1:20 · Как запустили</h3><p class="cue"><strong>Действие.</strong> Нажми →. Откроется экран с этапами запуска. Пока говоришь про сроки, держи его открытым.</p><p class="line">Полтора года эту задачу вёл внешний исполнитель. Когда её передали нам, я решил написать коннектор с нуля под наши процессы. С ИИ первую рабочую версию сделали за две недели, затем два месяца тестировали её в закрытом режиме.</p><p class="line">Своё решение можно быстро менять и в Битрикс24, и в 1С. Помощники уже им пользуются. Следующий шаг — передать коннектор менеджерам на тестирование.</p>
-<h3>1:20–1:50 · Рабочий экран и передача слова</h3><p class="cue"><strong>Действие.</strong> Нажми →. Откроется первый скриншот внутри карточки сделки Битрикс24.</p><p class="line">Вот карточка сделки. Здесь проверяем данные и запускаем оформление.</p>
-<p class="cue"><strong>Действие.</strong> Нажми →. На втором скриншоте покажи счёт и договор, прикреплённые к сделке.</p><p class="line">А сюда из 1С возвращаются готовые счёт и договор. Наташ, дальше тебе слово про аналитику.</p><p class="cue"><strong>Действие.</strong> После передачи слова нажми →. Откроется слайд 8 со сводкой по аналитике ВЕТ. Галерею дашборда дальше открывает Наташа, когда понадобится.</p>
-  </section>
-  <section id="slide-12" aria-labelledby="slide-12-title">
-    <p class="slide-number">Слайд 12 · 0:45</p>
-    <h2 id="slide-12-title">Вайб-кодинг доступен каждому сотруднику</h2>
-    <h3>0:45 · Как сотрудники используют ИИ</h3><p class="cue"><strong>Действие.</strong> После блока Наташи про инфраструктуру перейди на слайд 12. Здесь один экран. По ходу реплики покажи сначала GPT Medford и Битрикс24 Вайбкод, потом примеры внизу.</p><p class="line">В этом году сотрудники получили возможность делать свои приложения с ИИ, даже если никогда не программировали. Для текстов есть бесплатный GPT Medford. Для отчётов, дашбордов и приложений — платный Битрикс24 Вайбкод. Там уже работает дашборд ВЕТ, который показывала Наташа.</p><p class="line">У коллег уже есть свои проекты. Пётр Владимирович сделал Wiki-бота, а Виктория Иванова из HR — бегового и шахматных ботов в Telegram.</p><p class="cue"><strong>Действие.</strong> После примеров нажми →. Откроется слайд 13 про команду.</p>
-  </section>
-  <section id="slide-13" aria-labelledby="slide-13-title">
-    <p class="slide-number">Слайд 13 · 0:45</p>
-    <h2 id="slide-13-title">Меньшей командой решаем задачи быстрее</h2>
-    <h3>0:45 · Как изменилась команда</h3><p class="cue"><strong>Действие.</strong> Оставь на экране слайд 13. На словах про быстрые правки покажи третий блок. Цитата Петра Владимировича внизу.</p><p class="line">Раньше задачи ходили между внутренним IT, внешней WEB-командой и подрядчиками. Мы объединили IT и WEB и вернули разработку внутрь.</p><p class="line">У каждого проекта есть стейкхолдер, который держит связь с заказчиком и маркетингом. Срочную задачу сразу берёт тот, у кого нужная компетенция. Ответственный фиксирует результат в Битрикс24. Так мы быстрее согласовываем и выпускаем правки. Это тот самый принцип «малых эффективных команд», о котором Пётр Владимирович говорил на зимней стратсессии. Наташ, тебе слово.</p><p class="cue"><strong>Действие.</strong> Нажми →. Слайды 14 про внутренних заказчиков и 15 про план и факт ведёт Наташа. Вернись к своему тексту после её итогов.</p>
-  </section>
-  <section id="slide-16" aria-labelledby="slide-16-title">
-    <p class="slide-number">Слайд 16 · 1:30</p>
-    <h2 id="slide-16-title">Приоритеты по OKR на первое полугодие 2027</h2>
-    <h3>0:00–0:45 · Сайты и заявки</h3><p class="cue"><strong>Действие.</strong> После Наташиных итогов на слайде 15 нажми →. На первом экране слайда 16 должны быть три карточки по сайтам.</p><p class="line">На первое полугодие три приоритета по сайтам. После согласования с Петром Владимировичем и Алексеем Ефременко открываем Medford Store и вместе с маркетингом начинаем продвижение.</p><p class="line">По Medford.ru вместе с маркетингом хотим удвоить конверсию в заявку. Сначала согласуем в Roistat сегмент и исходный уровень.</p><p class="line">Сайт аренды переносим на нашу админку. Хотим ускорить сам сайт и его поддержку, а контент обновлять с помощью ИИ через внутренний MCP-сервер.</p>
-<h3>0:45–1:30 · CRM, аналитика и ВЕТ-софт</h3><p class="cue"><strong>Действие.</strong> После фразы про сайт аренды нажми →. Откроется второй экран слайда 16: CRM, аналитика и ВЕТ-софт.</p><p class="line">По CRM хотим, чтобы коннектором пользовались все менеджеры и помощники. Конструктор КП встраиваем в Битрикс24 и настраиваем под отделы. Дашборд ВЕТ дорабатываем и разворачиваем в остальных подразделениях.</p><p class="line">По ВЕТ-софту определим стейкхолдера и согласуем с ним видение. Покажем продукт клиникам и запустим пилот. К концу полугодия две клиники должны уже работать в нашем софте на внутреннем или внешнем тестировании.</p><p class="cue"><strong>Действие.</strong> После последней фразы нажми →. Откроется слайд 17. Передай слово Наташе для начала общих итогов.</p>
-  </section>
-  <section id="slide-17" aria-labelledby="slide-17-title">
-    <p class="slide-number">Слайд 17 · 0:25</p>
-    <h2 id="slide-17-title">Каким для нас был этот год</h2>
-    <h3>0:25 · Мой итог года</h3><p class="cue"><strong>Действие.</strong> Дождись своего слова от Наташи. Оставь на экране общие итоги команды — твой блок слева внизу.</p><p class="line">Для меня главный итог — коллеги из разных отделов уже сами делают приложения, которые снимают с них рутину. Я включился в разработку, команда разработки сократилась с пяти до двух человек, снизился ФОТ. И при этом внедряем изменения быстрее.</p><p class="cue"><strong>Действие.</strong> После своей реплики передай слово Наташе. Когда она закончит общие итоги, нажми → и дождись, пока верхние вкладки плавно уйдут. Финальный слайд говорит Наташа.</p>
-  </section>
-</main>
-</body>
-</html>
+  function urlForStep() {
+    const current = steps[index];
+    const hash = '#' + (current.phaseIndex ? current.phase.id : current.slide.id);
+    if (location.hash !== hash) {
+      try { history.replaceState(null, '', hash); } catch { /* Local file previews can restrict history. */ }
+    }
+  }
+  function setFont(size) {
+    font = size;
+    document.documentElement.style.setProperty('--reader-size', size + 'px');
+    byId('font-down').disabled = size === fontSizes[0];
+    byId('font-up').disabled = size === fontSizes[fontSizes.length - 1];
+  }
+  function renderClock() {
+    const ms = clock.elapsed + (clock.started ? Math.max(0, Date.now() - clock.started) : 0);
+    const seconds = Math.floor(ms / 1000);
+    byId('clock-value').textContent = Math.floor(seconds/60) + ':' + String(seconds % 60).padStart(2, '0');
+    const label = clock.started ? 'Приостановить секундомер' : 'Запустить секундомер';
+    const button = byId('clock-toggle');
+    button.setAttribute('aria-pressed', String(Boolean(clock.started)));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    byId('clock-reset').hidden = !clock.started && !clock.elapsed;
+  }
+  function currentLink() {
+    links.forEach((link, i) => {
+      if (i === steps[index].slideIndex) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function render() {
+    const {slide, slideIndex, phaseIndex} = steps[index];
+    const onStage = mode === 'stage';
+    body.dataset.mode = mode;
+    slides.forEach(item => { item.hidden = onStage && item !== slide; });
+    steps.forEach((item, i) => { item.phase.hidden = onStage && i !== index; });
+    const total = totalBySlide[slideIndex];
+    slide.querySelector('.phase-count').textContent = 'Реплика ' + (phaseIndex + 1) + ' из ' + total;
+    slide.querySelector('progress').value = phaseIndex + 1;
+    const prev = byId('prev'), next = byId('next');
+    prev.hidden = next.hidden = !onStage;
+    prev.disabled = index === 0;
+    next.disabled = index === steps.length - 1;
+    const following = steps[index + 1];
+    let label = 'Конец сценария';
+    if (following) {
+      label = slide === following.slide ? 'Следующая реплика' : 'К слайду ' + following.slide.id.slice(6);
+    }
+    byId('next-label').textContent = label;
+    byId('return-stage').hidden = onStage;
+    byId('mode-toggle').textContent = onStage ? 'Читать весь сценарий' : 'К режиму выступления';
+    currentLink();
+  }
+  function scrollToReading() {
+    if (mode === 'stage') {
+      window.scrollTo(0, 0);
+    } else {
+      const current = steps[index];
+      (current.phaseIndex ? current.phase : current.slide).scrollIntoView({block: 'start'});
+    }
+  }
+  function move(to, announce = true) {
+    if (to < 0 || to >= steps.length) return;
+    index = to;
+    render();
+    remember();
+    urlForStep();
+    scrollToReading();
+    if (announce) {
+      const {slide, phaseIndex} = steps[index];
+      byId('reader-status').textContent = slide.querySelector('.number').textContent + '. Реплика ' + (phaseIndex + 1) + '.';
+    }
+  }
+  function setMenu(open, returnFocus = true) {
+    menuOpen = open && !desktop.matches;
+    body.classList.toggle('menu-open', menuOpen);
+    byId('menu-toggle').setAttribute('aria-expanded', String(menuOpen));
+    byId('scrim').hidden = !menuOpen;
+    for (const element of [byId('script'), document.querySelector('.mast'), document.querySelector('.transport')]) {
+      element.inert = menuOpen;
+    }
+    drawer.inert = !menuOpen && !desktop.matches;
+    if (menuOpen) {
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-modal','true');
+      byId('menu-close').focus({preventScroll:true});
+      const selected = drawer.querySelector('[aria-current]');
+      if (selected) selected.scrollIntoView({block:'nearest'});
+    } else {
+      drawer.removeAttribute('role');
+      drawer.removeAttribute('aria-modal');
+      if (returnFocus && !desktop.matches) byId('menu-toggle').focus({preventScroll:true});
+    }
+  }
+  function changeMode() {
+    if (menuOpen) setMenu(false);
+    mode = mode === 'stage' ? 'all' : 'stage';
+    move(index, false);
+    steps[index].slide.querySelector('h2').focus({preventScroll:true});
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (menuOpen) setMenu(false);
+    move(locate(link.hash.slice(1)));
+    steps[index].slide.querySelector('h2').focus({preventScroll:true});
+  }));
+  byId('menu-toggle').addEventListener('click', () => setMenu(true));
+  byId('menu-close').addEventListener('click', () => setMenu(false));
+  byId('scrim').addEventListener('click', () => setMenu(false));
+  byId('mode-toggle').addEventListener('click', changeMode);
+  byId('return-stage').addEventListener('click', changeMode);
+  byId('prev').addEventListener('click', () => move(index - 1));
+  byId('next').addEventListener('click', () => move(index + 1));
+  for (const [id, delta] of [['font-down', -1], ['font-up', 1]]) {
+    byId(id).addEventListener('click', () => {
+      const size = fontSizes[fontSizes.indexOf(font) + delta];
+      if (size) { setFont(size); write(fontKey, String(size)); }
+    });
+  }
+  byId('clock-toggle').addEventListener('click', () => {
+    if (clock.started) { clock.elapsed += Math.max(0, Date.now() - clock.started); clock.started = 0; }
+    else clock.started = Date.now();
+    write(prefix + 'clock', JSON.stringify(clock));
+    renderClock();
+  });
+  byId('clock-reset').addEventListener('click', () => {
+    clock = {elapsed: 0, started: 0};
+    write(prefix + 'clock', JSON.stringify(clock));
+    renderClock();
+    (desktop.matches ? byId('clock-toggle') : byId('menu-close')).focus();
+  });
+  function trackFullText() {
+    scrollPending = false;
+    if (mode !== 'all' || menuOpen) return;
+    const threshold = document.querySelector('.mast').getBoundingClientRect().bottom + 65;
+    let visible = 0;
+    for (let i = 1; i < steps.length; i++) {
+      const step = steps[i];
+      const start = step.phaseIndex ? step.phase : step.slide;
+      if (start.getBoundingClientRect().top > threshold) break;
+      visible = i;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = steps.length - 1;
+    if (index !== visible) { index = visible; currentLink(); remember(); urlForStep(); }
+  }
+  window.addEventListener('scroll', () => {
+    if (mode === 'all' && !scrollPending) { scrollPending = true; requestAnimationFrame(trackFullText); }
+  }, {passive:true});
+  window.addEventListener('hashchange', () => {
+    const target = locate(location.hash.slice(1));
+    if (target >= 0) move(target);
+  });
+  desktop.addEventListener('change', () => setMenu(false, false));
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+    if (menuOpen) {
+      if (event.key === 'Escape') {event.preventDefault(); setMenu(false); }
+      if (event.key === 'Tab') {
+        const targets = [...drawer.querySelectorAll('a,button')].filter(el=>el.offsetWidth && !el.disabled);
+        const first = targets[0], last = targets[targets.length-1];
+        if (event.shiftKey && document.activeElement === first) {event.preventDefault(); last.focus();}
+        else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); first.focus();}
+      }
+    } else if (mode === 'stage' && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      event.preventDefault(); move(index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  body.classList.add('enhanced');
+  setFont(font);
+  renderClock();
+  setInterval(() => { if (clock.started && !document.hidden) renderClock(); }, 500);
+  document.addEventListener('visibilitychange', renderClock);
+  render();
+  setMenu(false, false);
+  remember();
+  // Override the native anchor jump when an old slide link is opened in stage mode.
+  window.addEventListener('load', () => { if (mode === 'stage') requestAnimationFrame(scrollToReading); }, {once:true});
+})();
+
+</script></body></html>
