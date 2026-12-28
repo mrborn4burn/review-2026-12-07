@@ -30,14 +30,14 @@ body {
   font-size: 16px;
   line-height: 1.5;
 }
-[hidden], body:not(.enhanced) .interactive, body:not(.enhanced) .phase-meta { display: none !important; }
+[hidden], body:not(.enhanced) .interactive { display: none !important; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { font: inherit; color: inherit; }
 button:enabled { cursor: pointer; }
 a { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
 button:disabled { opacity: .43; cursor: default; }
-button svg, .cue svg {
+button svg {
   display: block;
   width: 20px;
   height: 20px;
@@ -163,16 +163,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
 .duration { color: var(--subtle); }
 .duration::before { content: ''; display: inline-block; vertical-align: middle; width: 3px; height: 3px; margin-right: 12px; background: #7d9699; border-radius: 50%; }
 .slide-head h2 { margin: 0; color: var(--text); font-size: clamp(27px, 4.1vw, 48px); line-height: 1.12; font-weight: 660; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
-.phase-meta { display: flex; align-items: center; gap: 12px; margin-top: 15px; color: var(--subtle); }
-.phase-count { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.phase-progress { display: block; width: 78px; height: 3px; border: 0; border-radius: 10px; appearance: none; overflow: hidden; color: var(--mint); background: #344a51; }
-.phase-progress::-webkit-progress-bar { background: #344a51; }
-.phase-progress::-webkit-progress-value { background: var(--mint); border-radius: 10px; }
-.phase-progress::-moz-progress-bar { background: var(--mint); border-radius: 10px; }
-.enhanced[data-mode="all"] .phase-meta { display: none; }
-.phase + .phase { margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--rule); }
-.enhanced[data-mode="stage"] .phase { margin-top: 0; padding-top: 0; border-top: none; }
-.phase h3 { margin: 0 0 18px; color: #bbcecd; font-size: 15px; line-height: 1.45; font-weight: 550; letter-spacing: .004em; }
+.line strong { color: #ffbed9; font-weight: 640; }
 .line {
   margin: 0 0 .76em;
   color: #f1f3ee;
@@ -183,25 +174,6 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   overflow-wrap: anywhere;
 }
 .line:last-child { margin-bottom: 0; }
-.cue {
-  display: grid;
-  grid-template-columns: 15px minmax(0, 1fr);
-  gap: 4px 6px;
-  align-items: center;
-  padding: 12px 15px;
-  margin: 0 0 19px;
-  border: 1px solid #44473c;
-  border-radius: 10px;
-  background: #252b29;
-  color: #eddfc9;
-  font-size: clamp(15px, calc(var(--reader-size) * .68), 20px);
-  line-height: 1.42;
-  overflow-wrap: anywhere;
-}
-.cue strong { color: var(--gold); font-size: .79em; font-weight: 720; letter-spacing: .018em; }
-.cue svg { width: 15px; height: 15px; color: var(--gold); }
-.cue > span { grid-column: 1 / -1; }
-.cue.after { margin: 20px 0 0; background: #212a2b; border-color: #394645; color: #e2ded1; }
 .transport {
   position: fixed;
   z-index: 5;
@@ -328,8 +300,6 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   }
   #menu-close, #menu-toggle, #scrim { display: none !important; }
   #script { padding: 42px var(--reader-gutter) 64px; }
-  .phase h3 { font-size: 17px; }
-  .cue { padding: 14px 18px; }
   .transport { left: max(var(--rail-width), calc((100vw - var(--page-width)) / 2 + var(--rail-width))); }
   .transport-inner { max-width: none; margin: 0; min-height: 75px; padding-inline: var(--reader-gutter) max(var(--reader-gutter), calc((100vw - var(--page-width)) / 2 + var(--reader-gutter))); }
   #prev { min-width: 48px; min-height: 48px; }
@@ -343,19 +313,14 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   .identity { gap: 0; }
   .brand { color: #325f55; }
   h1, .slide-head h2 { color: #121b1e; }
-  .monogram, .tools, .rail, .transport, .interactive, #scrim, .phase-meta, .sr-only { display: none !important; }
   .workspace { display: block; }
   #script, .enhanced #script { max-width: none; padding: 0; margin: 0; }
-  .slide, .phase, .slide[hidden], .phase[hidden] { display: block !important; }
+.slide, .slide[hidden] {display:block!important;}
   .slide, .slide + .slide, .enhanced[data-mode="stage"] .slide { max-width: none; margin: 16pt 0 0; padding-top: 0; border: 0; }
   .slide-head { break-inside: avoid; break-after: avoid; border: 0; margin: 0 0 8pt; padding: 0; }
   .slide-head h2 { font-size: 18pt; }
   .meta, .number, .duration { color: #30544f; font-size: 9pt; }
-  .phase + .phase, .enhanced[data-mode="stage"] .phase + .phase { margin-top: 10pt; padding-top: 0; border: 0; }
-  .phase h3 { break-after: avoid; margin: 0 0 5pt; color: #3e5554; font-size: 10pt; }
   .line { color: #121b1e; font-size: 12pt; widows: 2; orphans: 2; }
-  .cue, .cue.after { padding: 4pt 7pt; gap: 1pt; margin: 5pt 0; border: .5pt solid #aeb9b5; border-radius: 2pt; color: #283e39; background: none; font-size: 10pt; break-inside: avoid; }
-  .cue strong { color: #3f5350; }
 }
 @media screen {
   :root { --bg:#0f1e2c; --mint:#ffb5d4; --mint-ink:#331729; --gold:#bcece8; }
@@ -363,12 +328,9 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   .mast { background:#132433; }
   .monogram, .index-link[aria-current="location"], #clock-toggle[aria-pressed=true] { background:#4d3046; border-color:#875371; }
   #script { touch-action:pan-y pinch-zoom; min-height:70svh; }
-  .cue.after { color:#d5f6f3; background:#173341; border-color:#315462; }
-  .cue.after span {font-size:15px;}
   #next:enabled:hover { background:#ffd2e6; }
   #next:disabled {opacity:.72}
   .line {text-wrap:pretty;}
-  .phase-progress {width:100%;max-width:160px;}
   .line:last-child {margin-bottom:0}
 }
 @media screen and (max-height:710px){
@@ -383,51 +345,40 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
 <button id="clock-toggle" type="button" aria-pressed="true" aria-label="Приостановить таймер слайда" title="Приостановить таймер слайда"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9M10 3h4"/></svg><span id="clock-value">0:00</span></button></div></div></header>
 <div class="workspace"><aside class="rail" id="contents" aria-labelledby="contents-title"><div class="rail-head"><div><h2 id="contents-title">Мои слайды</h2><p class="rail-note">Время по плану · 3:00</p></div><button id="menu-close" class="interactive" type="button" aria-label="Закрыть список слайдов"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <nav aria-label="Слайды докладчика"><ol><li><a class="index-link" href="#slide-1"><span class="index-num">01</span><span class="index-title">Итоги 2026 года</span><em class="index-duration">0:10</em></a></li>
-<li><a class="index-link" href="#slide-2"><span class="index-num">02</span><span class="index-title">Как сайты помогают продажам</span><em class="index-duration">1:05</em></a></li>
-<li><a class="index-link" href="#slide-3"><span class="index-num">03</span><span class="index-title">Как мы сократили расходы на подписки</span><em class="index-duration">0:50</em></a></li>
-<li><a class="index-link" href="#slide-4"><span class="index-num">04</span><span class="index-title">Меньшей командой решаем задачи быстрее</span><em class="index-duration">0:55</em></a></li>
+<li><a class="index-link" href="#slide-2"><span class="index-num">02</span><span class="index-title">Как сайты помогают продажам</span><em class="index-duration">1:40</em></a></li>
+<li><a class="index-link" href="#slide-3"><span class="index-num">03</span><span class="index-title">Как мы сократили расходы на подписки</span><em class="index-duration">1:10</em></a></li>
 </ol></nav>
 <button class="interactive" id="mode-toggle" type="button">Читать весь сценарий</button><button class="interactive" id="clock-reset" type="button" hidden>Сбросить таймер слайда</button></aside>
-<main id="script"><section class="slide" id="slide-1" data-slide-key="intro" aria-labelledby="slide-1-title">
+<main id="script">
+<section class="slide" id="slide-1" data-slide-key="intro" aria-labelledby="slide-1-title">
 <header class="slide-head"><p class="meta"><span class="number">Слайд 1 из 8</span><span class="duration">План 0:10</span></p>
-<h2 id="slide-1-title" tabindex="-1">Итоги 2026 года</h2>
-<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="1" value="1"></progress></div></header>
-<article class="phase" id="slide-1-step-1"><p class="line">Всем привет! Мы с Наташей расскажем, что за год изменилось для наших клиентов и сотрудников. Начну с сайтов компании.</p><p class="cue after"><span>Открой слайд 2 про сайты.</span></p></article>
+<h2 id="slide-1-title" tabindex="-1">Итоги 2026 года</h2></header>
+<p class="line">Всем привет! Мы с Наташей подведём итоги работы IT за 2026 год. Я расскажу о сайтах компании и расходах на ИИ-сервисы.</p>
 </section>
 <section class="slide" id="slide-2" data-slide-key="sites" aria-labelledby="slide-2-title">
-<header class="slide-head"><p class="meta"><span class="number">Слайд 2 из 8</span><span class="duration">План 1:05</span></p>
-<h2 id="slide-2-title" tabindex="-1">Как сайты помогают продажам</h2>
-<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="5" value="1"></progress></div></header>
-<article class="phase" id="slide-2-step-1"><p class="line">Представьте, что клиника выбирает аппарат ИВЛ. На Medford.ru мы прямо в каталоге объяснили, чем отличаются модели и для каких задач они подходят. Доработали фильтры и поиск.</p></article>
-<article class="phase" id="slide-2-step-2"><p class="line">Вместе с маркетингом мы посмотрели, сколько заявок оставляют те, кто сразу попадает в каталог. В первом полугодии они оставили 34 заявки. С июля по второе декабря мы получили уже 64. Это почти вдвое больше.</p></article>
-<article class="phase" id="slide-2-step-3"><p class="line">На Mindray Online у нас было около двух тысяч карточек запчастей. Сейчас их почти восемь тысяч. Нужную деталь можно найти по артикулу.</p></article>
-<article class="phase" id="slide-2-step-4"><p class="line">На этой же основе мы подготовили к запуску Medford Store. Так мы сэкономили на разработке второго магазина.</p></article>
-<article class="phase" id="slide-2-step-5"><p class="line">А на Medford Vet постоянный клиент сам вводит ИНН, видит свои цены, выбирает реагенты и получает счёт из 1С. Менеджеру уже не нужно вручную оформлять каждый такой заказ.</p><p class="cue after"><span>Переключи на слайд 3 про ИИ.</span></p></article>
+<header class="slide-head"><p class="meta"><span class="number">Слайд 2 из 8</span><span class="duration">План 1:40</span></p>
+<h2 id="slide-2-title" tabindex="-1">Как сайты помогают продажам</h2></header>
+<p class="line">На <strong>Medford.ru</strong> мы вместе с маркетингом обновили каталог оборудования. На страницах категорий и в карточках товаров разместили рекомендации по выбору оборудования, доработали фильтры и восстановили поиск по 2&nbsp;916 товарам.</p>
+<p class="line">По данным Roistat, в первом полугодии посетители, которые попали на сайт через каталог, оставили <strong>34 заявки</strong>. С 1 июля по 2 декабря мы получили от таких посетителей <strong>64 заявки</strong>. Это на 30 заявок больше. Рост составил <strong>88%</strong>.</p>
+<p class="line">На <strong>Mindray Online</strong> мы обновили главную страницу и каталог запчастей, добавили поиск по артикулу и упростили запрос коммерческого предложения. С февраля по декабрь число опубликованных карточек выросло с 1&nbsp;907 до 7&nbsp;902. Это больше чем в четыре раза.</p>
+<p class="line">На базе <strong>Mindray Online</strong> мы подготовили к запуску <strong>Medford Store</strong> — магазин запчастей для оборудования разных брендов. Повторно использовали готовые решения для каталога и фильтров. Так мы сократили объём разработки второго магазина.</p>
+<p class="line">На <strong>Medford Vet</strong> мы настроили автоматическое выставление счетов для постоянных клиентов при заказе реагентов. У каждого постоянного клиента свои цены на реагенты. Чтобы в счёт попадали цены конкретного клиента, мы связали сайт, 1С и закрытую Google-таблицу.</p>
 </section>
 <section class="slide" id="slide-3" data-slide-key="ai" aria-labelledby="slide-3-title">
-<header class="slide-head"><p class="meta"><span class="number">Слайд 3 из 8</span><span class="duration">План 0:50</span></p>
-<h2 id="slide-3-title" tabindex="-1">Как мы сократили расходы на подписки</h2>
-<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="4" value="1"></progress></div></header>
-<article class="phase" id="slide-3-step-1"><p class="line">Теперь о расходах. Что происходит, когда ещё одному сотруднику нужен доступ к искусственному интеллекту? Раньше для этого пришлось бы покупать отдельную подписку.</p></article>
-<article class="phase" id="slide-3-step-2"><p class="line">В этом году мы отказались от части облачных подписок и развернули сервисы на своих серверах. Теперь, чтобы подключить коллегу к GPT Medford, достаточно создать ему учётную запись.</p></article>
-<article class="phase" id="slide-3-step-3"><p class="line">В Dify мы собираем помощников, которые отвечают на вопросы по нашим инструкциям и каталогам. Через LiteLLM следим за расходами и выбираем модель под задачу.</p></article>
-<article class="phase" id="slide-3-step-4"><p class="line">Мы платим за серверы, поддержку и сами запросы. При этом можем дать доступ целому отделу без ежемесячной платы за каждое рабочее место.</p><p class="cue after"><span>Переключи на слайд 4 про команду.</span></p></article>
-</section>
-<section class="slide" id="slide-4" data-slide-key="team" aria-labelledby="slide-4-title">
-<header class="slide-head"><p class="meta"><span class="number">Слайд 4 из 8</span><span class="duration">План 0:55</span></p>
-<h2 id="slide-4-title" tabindex="-1">Меньшей командой решаем задачи быстрее</h2>
-<div class="phase-meta"><span class="phase-count"></span><progress class="phase-progress" aria-label="Реплики на слайде" max="5" value="1"></progress></div></header>
-<article class="phase" id="slide-4-step-1"><p class="line">И ещё один важный для меня итог года. Мы объединили внутренний IT и веб-разработку. В моей команде было пять человек, сейчас нас двое. Я сам снова активно пишу код.</p></article>
-<article class="phase" id="slide-4-step-2"><p class="line">Мы сократили фонд оплаты труда и расходы на подрядчиков. При этом выпускать изменения стали быстрее. Раньше задача могла пройти через несколько команд.</p></article>
-<article class="phase" id="slide-4-step-3"><p class="line">Теперь ведущий разработчик напрямую обсуждает задачу с заказчиком и маркетингом. Согласования занимают меньше времени. Например, первую рабочую версию коннектора Битрикс24 и 1С мы собрали за две недели.</p></article>
-<article class="phase" id="slide-4-step-4"><p class="line">Вот что для меня значат «малые эффективные команды», о которых Пётр Владимирович говорил на зимней стратсессии.</p></article>
-<article class="phase" id="slide-4-step-5"><p class="line">Я начал с заявок на сайтах. А дальше с ними работают коллеги в CRM. Наташ, передаю тебе слово.</p><p class="cue after"><span>Открой слайд 5 про CRM. Дальше выступает Наташа.</span></p></article>
+<header class="slide-head"><p class="meta"><span class="number">Слайд 3 из 8</span><span class="duration">План 1:10</span></p>
+<h2 id="slide-3-title" tabindex="-1">Как мы сократили расходы на подписки</h2></header>
+<p class="line">В 2026 году мы отказались от части облачных подписок. <strong>GPT Medford</strong> и <strong>Dify</strong> развернули на собственных серверах компании.</p>
+<p class="line">В <strong>GPT Medford</strong> сотрудники работают с документами и таблицами, задают вопросы по внутренней базе знаний и получают ответы со ссылками на источники. Для подключения нового сотрудника достаточно создать учётную запись. Покупать для него отдельную подписку не нужно.</p>
+<p class="line">В <strong>Dify</strong> мы собираем ИИ-помощников для разных отделов. В качестве источников используем инструкции, документы компании и товарные каталоги.</p>
+<p class="line">Через <strong>LiteLLM</strong> мы отслеживаем расходы и подбираем модель под каждую задачу. При смене поставщика достаточно изменить одно подключение. Перенастраивать каждое приложение отдельно не приходится.</p>
+<p class="line">В итоге мы платим за серверы, поддержку и фактическое использование моделей. Можем подключить целый отдел без ежемесячной платы за каждое рабочее место.</p>
+<p class="line"><strong>Наташ, передаю тебе слово.</strong></p>
 </section>
 </main></div>
 <div id="scrim" class="scrim" hidden></div>
 <nav class="transport interactive" aria-label="Управление сценарием"><div class="transport-inner">
 <button id="menu-toggle" type="button" aria-controls="contents" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Слайды</span></button>
-<button id="prev" type="button" aria-label="Предыдущая реплика" title="Предыдущая реплика"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+<button id="prev" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
 <button id="next" type="button"><span id="next-label">Дальше</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
 <button id="return-stage" type="button" hidden>К режиму выступления</button></div></nav>
 <p id="reader-status" class="sr-only" aria-live="polite"></p>
@@ -437,13 +388,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   const body = document.body;
   const byId = id => document.getElementById(id);
   const slides = [...document.querySelectorAll('#script .slide')];
-  const steps = slides.flatMap((slide, slideIndex) =>
-    [...slide.querySelectorAll('.phase')].map((phase, phaseIndex) => ({
-      slide, slideIndex, phase, phaseIndex, bookmark: slide.dataset.slideKey + '-step-' + (phaseIndex + 1)
-    }))
-  );
   const links = [...document.querySelectorAll('.index-link')];
-  const totalBySlide = slides.map(slide => slide.querySelectorAll('.phase').length);
   const drawer = byId('contents');
   const desktop = matchMedia('(min-width: 900px)');
   const prefix = 'medford-speech-2026-' + body.dataset.speaker + '-';
@@ -452,30 +397,31 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } };
   function locate(anchor) {
-    return steps.findIndex(({slide, phase, bookmark}) => anchor === slide.id || anchor === phase.id || anchor === bookmark);
+    const key = (anchor || '').replace(/-step-\d+$/, '');
+    return slides.findIndex(slide => key === slide.id || key === slide.dataset.slideKey);
   }
   const anchor = location.hash.slice(1);
   const saved = read(prefix + 'place');
   const requested = locate(anchor);
   let index = requested < 0 ? Math.max(0, locate(saved)) : requested;
   let mode = 'stage';
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   let menuOpen = false;
   let font = fontSizes.includes(Number(read(fontKey))) ? Number(read(fontKey)) : 23;
   let scrollPending = false;
   let clock = {elapsed: 0, started: Date.now()};
   function selectStep(to) {
-    if (steps[to].slide !== steps[index].slide) {
+    if (to !== index) {
       clock = {elapsed: 0, started: Date.now()};
       renderClock();
     }
     index = to;
   }
   function remember() {
-    write(prefix + 'place', steps[index].bookmark);
+    write(prefix + 'place', slides[index].dataset.slideKey);
   }
   function urlForStep() {
-    const current = steps[index];
-    const hash = '#' + (current.phaseIndex ? current.phase.id : current.slide.id);
+    const hash = '#' + slides[index].id;
     if (location.hash !== hash) {
       try { history.replaceState(null, '', hash); } catch { /* Local file previews can restrict history. */ }
     }
@@ -499,27 +445,23 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
   }
   function currentLink() {
     links.forEach((link, i) => {
-      if (i === steps[index].slideIndex) link.setAttribute('aria-current', 'location');
+      if (i === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
   function render() {
-    const {slide, slideIndex, phaseIndex} = steps[index];
+    const slide = slides[index];
     const onStage = mode === 'stage';
     body.dataset.mode = mode;
     slides.forEach(item => { item.hidden = onStage && item !== slide; });
-    steps.forEach((item, i) => { item.phase.hidden = onStage && i !== index; });
-    const total = totalBySlide[slideIndex];
-    slide.querySelector('.phase-count').textContent = 'Реплика ' + (phaseIndex + 1) + ' из ' + total;
-    slide.querySelector('progress').value = phaseIndex + 1;
     const prev = byId('prev'), next = byId('next');
     prev.hidden = next.hidden = !onStage;
     prev.disabled = index === 0;
-    next.disabled = index === steps.length - 1;
-    const following = steps[index + 1];
+    next.disabled = index === slides.length - 1;
+    const following = slides[index + 1];
     let label = 'Слово Наташе';
     if (following) {
-      label = slide === following.slide ? 'Следующая реплика' : 'К слайду ' + following.slide.id.slice(6);
+      label = 'К слайду ' + following.id.slice(6);
     }
     byId('next-label').textContent = label;
     byId('return-stage').hidden = onStage;
@@ -530,20 +472,18 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
     if (mode === 'stage') {
       window.scrollTo(0, 0);
     } else {
-      const current = steps[index];
-      (current.phaseIndex ? current.phase : current.slide).scrollIntoView({block: 'start'});
+      slides[index].scrollIntoView({block: 'start'});
     }
   }
   function move(to, announce = true) {
-    if (to < 0 || to >= steps.length) return;
+    if (to < 0 || to >= slides.length) return;
     selectStep(to);
     render();
     remember();
     urlForStep();
     scrollToReading();
     if (announce) {
-      const {slide, phaseIndex} = steps[index];
-      byId('reader-status').textContent = slide.querySelector('.number').textContent + '. Реплика ' + (phaseIndex + 1) + '.';
+      byId('reader-status').textContent = slides[index].querySelector('.number').textContent;
     }
   }
   function setMenu(open, returnFocus = true) {
@@ -571,14 +511,14 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
     if (menuOpen) setMenu(false);
     mode = mode === 'stage' ? 'all' : 'stage';
     move(index, false);
-    steps[index].slide.querySelector('h2').focus({preventScroll:true});
+    slides[index].querySelector('h2').focus({preventScroll:true});
   }
   links.forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (menuOpen) setMenu(false);
     move(locate(link.hash.slice(1)));
-    steps[index].slide.querySelector('h2').focus({preventScroll:true});
+    slides[index].querySelector('h2').focus({preventScroll:true});
   }));
   byId('menu-toggle').addEventListener('click', () => setMenu(true));
   byId('menu-close').addEventListener('click', () => setMenu(false));
@@ -608,13 +548,12 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
     if (mode !== 'all' || menuOpen) return;
     const threshold = document.querySelector('.mast').getBoundingClientRect().bottom + 65;
     let visible = 0;
-    for (let i = 1; i < steps.length; i++) {
-      const step = steps[i];
-      const start = step.phaseIndex ? step.phase : step.slide;
+    for (let i = 1; i < slides.length; i++) {
+      const start = slides[i];
       if (start.getBoundingClientRect().top > threshold) break;
       visible = i;
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = steps.length - 1;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) visible = slides.length - 1;
     if (index !== visible) { selectStep(visible); currentLink(); remember(); urlForStep(); }
   }
   window.addEventListener('scroll', () => {
@@ -639,7 +578,7 @@ h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.025em; line-height: 1.1
       event.preventDefault(); move(index + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
-  // A horizontal swipe moves a single cue. Leave vertical scrolling and zoom to the browser.
+  // A horizontal swipe moves between slides. Leave vertical scrolling and zoom to the browser.
   const reader = byId('script');
   let gesture = null;
   reader.addEventListener('touchstart', e => {
